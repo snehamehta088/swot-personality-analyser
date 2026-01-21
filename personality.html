@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Personality SWOT Analyzer</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #7ca3d3;
+    margin: 0;
+}
+
+header {
+    background: #2f0b94;
+    color: rgb(255, 255, 255);
+    padding: 20px;
+    text-align: center;
+}
+
+nav {
+    background: #1e075f;
+    padding: 10px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    margin: 0 12px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+section {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.box {
+    background: rgb(81, 135, 156);
+    padding: 15px;
+    margin: 15px 0;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px #ccc;
+}
+
+button {
+    background: #0b5394;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    font-size: 16px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #063970;
+}
+
+#result {
+    margin-top: 20px;
+    padding: 20px;
+    background: #8cabc2;
+    border-radius: 10px;
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Personality SWOT Analyzer</h1>
+<p>Answer honestly and discover your personality type</p>
+</header>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="personality.html">Personality Test</a>
+<a href="about.html">About</a>
+<a href="career.html">Career</a>
+<a href="contact.html">Contact</a>
+</nav>
+
+<section>
+
+<form id="quizForm">
+
+<div class="box">
+<h3>1. When working in a group, you usually:</h3>
+<input type="radio" name="q1" data-score="2" data-strong="Leadership"> Take the lead<br>
+<input type="radio" name="q1" data-score="1" data-strong="Teamwork"> Support others<br>
+<input type="radio" name="q1" data-score="0"> Observe quietly<br>
+</div>
+
+<div class="box">
+<h3>2. How do you handle problems?</h3>
+<input type="radio" name="q2" data-score="2" data-strong="Logical thinking"> Logically analyze<br>
+<input type="radio" name="q2" data-score="1" data-strong="Emotional intelligence"> Follow emotions<br>
+<input type="radio" name="q2" data-score="0"> Avoid them<br>
+</div>
+
+<div class="box">
+<h3>3. Your biggest strength is:</h3>
+<input type="radio" name="q3" data-score="2" data-strong="Confidence"> Confidence<br>
+<input type="radio" name="q3" data-score="2" data-strong="Creativity"> Creativity<br>
+<input type="radio" name="q3" data-score="2" data-strong="Discipline"> Discipline<br>
+</div>
+
+<div class="box">
+<h3>4. Your common weakness:</h3>
+<input type="radio" name="q4" data-score="-2" data-weak="Overthinking"> Overthinking<br>
+<input type="radio" name="q4" data-score="-2" data-weak="Procrastination"> Procrastination<br>
+<input type="radio" name="q4" data-score="-2" data-weak="Stress handling"> Stress easily<br>
+</div>
+
+<div class="box">
+<h3>5. When given a new responsibility, you feel:</h3>
+<input type="radio" name="q5" data-score="2" data-strong="Motivation"> Excited and motivated<br>
+<input type="radio" name="q5" data-score="1"> Nervous but ready<br>
+<input type="radio" name="q5" data-score="-1" data-weak="Low confidence"> Confused and stressed<br>
+</div>
+
+<div class="box">
+<h3>6. What affects you the most?</h3>
+<input type="radio" name="q6" data-score="-2" data-weak="Sensitive to criticism"> Criticism<br>
+<input type="radio" name="q6" data-score="-2" data-weak="Fear of failure"> Failure<br>
+<input type="radio" name="q6" data-score="-1" data-weak="Pressure handling"> Pressure<br>
+</div>
+
+<button type="button" onclick="analyzePersonality()">Analyze My Personality</button>
+</form>
+
+<div id="result"></div>
+
+</section>
+
+<script>
+/* your JS stays same */
+</script>
+
+</body>
+</html>
