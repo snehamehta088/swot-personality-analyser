@@ -60,7 +60,7 @@ button {
 }
 
 button:hover {
-    background: #063970;
+    background: #094483;
 }
 
 #result {
@@ -142,7 +142,65 @@ button:hover {
 </section>
 
 <script>
-/* your JS stays same */
+function analyzePersonality() {
+
+    let totalScore = 0;
+    let strengths = [];
+    let weaknesses = [];
+
+    let allQuestions = document.querySelectorAll(".box");
+
+    for (let box of allQuestions) {
+        let selected = box.querySelector("input[type=radio]:checked");
+
+        if (!selected) {
+            alert("Please answer all questions!");
+            return;
+        }
+
+        let score = selected.getAttribute("data-score");
+        if (score) totalScore += parseInt(score);
+
+        if (selected.dataset.strong) strengths.push(selected.dataset.strong);
+        if (selected.dataset.weak) weaknesses.push(selected.dataset.weak);
+    }
+
+    let personality = "";
+    let meaning = "";
+
+    if (totalScore >= 7) {
+        personality = "🔥 Leader Personality";
+        meaning = "You are confident, proactive, and comfortable taking responsibility. You naturally guide others and handle challenges with a positive mindset.";
+    }
+    else if (totalScore >= 4) {
+        personality = "💡 Growth-Oriented Personality";
+        meaning = "You are on the path of self-development. You may face difficulties, but you have the mindset and potential to continuously improve yourself.";
+    }
+    else if (totalScore >= 1) {
+        personality = "🧠 Developing Personality";
+        meaning = "You are still shaping your personality. You have some strengths, but you also need to work on confidence, consistency, and emotional balance.";
+    }
+    else if (totalScore >= -3) {
+        personality = "🌱 Sensitive Personality";
+        meaning = "You are emotionally aware and thoughtful, but easily affected by stress, criticism, or fear. Building inner strength and self-belief will help you grow.";
+    }
+    else {
+        personality = "⚠ Needs Strong Self-Work";
+        meaning = "You are currently facing many internal challenges like self-doubt and emotional pressure. With guidance, discipline, and self-care, strong growth is possible.";
+    }
+
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("result").innerHTML = `
+        <h2>Your Personality Report</h2>
+        <h3>${personality}</h3>
+        <p><b>Personality Insight:</b> ${meaning}</p>
+        <p><b>Strengths Observed:</b> ${strengths.join(", ") || "Developing mindset"}</p>
+        <p><b>Weakness Areas:</b> ${weaknesses.join(", ") || "Needs improvement"}</p>
+        <p><b>Opportunities:</b> Online learning, internships, mentorship, personal growth</p>
+        <p><b>Threats:</b> Fear of failure, distractions, negative self-talk, competition</p>
+    `;
+}
 </script>
 
 </body>
